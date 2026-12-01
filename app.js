@@ -73,6 +73,7 @@ function askPromo(white) {
 }
 
 // ---------- game flow
+// + always means White is better (stored scores are for the side to move, so they are flipped when Black is to move)
 const fmt = s => (Math.abs(s) > 29000 ? (s > 0 ? "mate" : "-mate") : (s > 0 ? "+" : "") + (s / 100).toFixed(2));
 
 function renderNotation() {
@@ -118,7 +119,7 @@ async function refresh() {
   $("list").replaceChildren(...moves.map((x, i) => {
     const d = document.createElement("div"); d.className = "card";
     const a = document.createElement("div"); a.className = "mv";
-    a.textContent = (x.source === "user" ? "★ " : "") + x.san + "   " + fmt(x.score) + (x.source === "offline" ? "   · offline, not saved" : "");
+    a.textContent = (x.source === "user" ? "★ " : "") + x.san + "   " + fmt(p.w ? x.score : -x.score) + (x.source === "offline" ? "   · offline, not saved" : "");
     const b = document.createElement("div"); b.className = "op"; b.textContent = names[i] || "–";
     d.append(a, b);
     d.onclick = () => playRow(x);

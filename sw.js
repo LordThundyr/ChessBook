@@ -1,6 +1,6 @@
 // Service worker: caches the app so it opens and runs with no connection.
 // Change CACHE (v1 -> v2 ...) whenever you publish new files so phones pick them up.
-const CACHE = "chess-openings-v1";
+const CACHE = "chess-openings-v2";
 const P = ["K", "Q", "R", "B", "N", "P"];
 const FILES = [
   "./", "index.html", "style.css", "app.js", "chess.js", "db.js", "online.js", "book.js", "engine.js", "worker.js",
