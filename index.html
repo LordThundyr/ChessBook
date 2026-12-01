@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Openings DB</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3b2d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess DB">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="boardwrap">
+    <div id="ranks"></div>
+    <div id="board"></div>
+    <div></div>
+    <div id="files"></div>
+  </div>
+
+  <h2 id="title">Best moves</h2>
+  <div id="list"></div>
+  <div id="opening"></div>
+  <div id="notation"></div>
+
+  <div id="buttons">
+    <button id="bStart">Start</button>
+    <button id="bBack">Back</button>
+    <button id="bFwd">Forward</button>
+    <button id="bBest">Play best</button>
+    <button id="bFlip">Flip</button>
+    <button id="bBuild">Build from here</button>
+    <button id="bStop">Stop building</button>
+    <button id="bToken">Lichess token</button>
+    <button id="bExport">Export</button>
+    <button id="bImport">Import</button>
+  </div>
+  <div id="status"></div>
+</main>
+
+<dialog id="promo"><div class="dlgtitle">Promote to</div><div id="promoBtns"></div></dialog>
+
+<dialog id="tokenDlg">
+  <form method="dialog">
+    <div class="dlgtitle">Lichess API token</div>
+    <p class="muted">Needed for master games and opening names. Create one at lichess.org → Preferences → API access tokens (no permissions needed). It is stored only on this device.</p>
+    <input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lip_...">
+    <div class="row"><button value="cancel">Cancel</button><button id="tokenSave" value="save">Save</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
